@@ -1,0 +1,117 @@
+# AI tooling / agent config files — where keys live in practice
+rules:
+  - id: ai_001
+    label: MCP Config File (claude_desktop_config.json / .mcp.json)
+    regex: "\"mcpServers\"\\s*:\\s*\\{"
+    severity: high
+    entropy_min: 0.0
+    charset: printable
+    validator: null
+    context_keywords: [mcp, mcpServers, claude_desktop_config, .mcp.json]
+    public_by_design: false
+    description: "MCP server config — env block often contains API keys for all configured servers"
+
+  - id: ai_002
+    label: Cursor MCP Config (.cursor/mcp.json)
+    regex: "\"cursor\".*\"mcpServers\"|\"mcpServers\".*\"cursor\""
+    severity: high
+    entropy_min: 0.0
+    charset: printable
+    validator: null
+    context_keywords: [cursor, mcp.json]
+    public_by_design: false
+
+  - id: ai_003
+    label: Aider Config API Key
+    regex: "(?i)(?:OPENAI_API_KEY|ANTHROPIC_API_KEY|model)\\s*:\\s*['\"]?[A-Za-z0-9_\\-]{20,}"
+    severity: high
+    entropy_min: 3.5
+    charset: base62
+    validator: null
+    context_keywords: [.aider.conf.yml, aider]
+    public_by_design: false
+
+  - id: ai_004
+    label: LangSmith API Key
+    regex: "ls__[A-Za-z0-9]{40}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [langsmith, LANGCHAIN_API_KEY, LANGSMITH_API_KEY]
+    public_by_design: false
+
+  - id: ai_005
+    label: Langfuse Secret Key
+    regex: "sk-lf-[A-Za-z0-9\\-]{36,}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [langfuse, LANGFUSE_SECRET_KEY]
+    public_by_design: false
+
+  - id: ai_006
+    label: W&B (Weights & Biases) API Key
+    regex: "(?i)(?:WANDB_API_KEY|wandb[^\\n]{0,20})['\"]([a-f0-9]{40})['\"]"
+    severity: high
+    entropy_min: 4.0
+    charset: hex
+    validator: null
+    context_keywords: [wandb, weights_biases, WANDB_API_KEY]
+    public_by_design: false
+
+  - id: ai_007
+    label: Continue.dev Provider API Key
+    regex: "(?i)(?:apiKey|api_key)\\s*[=:\\s]+['\"]?(sk-[A-Za-z0-9_\\-]{20,}|[A-Za-z0-9]{32,})['\"]?"
+    severity: high
+    entropy_min: 3.5
+    charset: base62
+    validator: null
+    context_keywords: [.continue, continue_dev, "config.json", provider, apiKey]
+    public_by_design: false
+    description: "API key found in Continue.dev config.json (covers OpenAI, Anthropic, Ollama, etc.)"
+
+  - id: ai_008
+    label: Windsurf / Codeium Rules File Credential
+    regex: "(?i)(?:api[_\\-]?key|token|secret)\\s*[=:]+\\s*['\"]?([A-Za-z0-9_\\-]{20,})['\"]?"
+    severity: medium
+    entropy_min: 3.5
+    charset: base62
+    validator: null
+    context_keywords: [.windsurfrules, windsurfrules, codeium, windsurf]
+    public_by_design: false
+    description: "Credentials or tokens inside a leaked .windsurfrules file"
+
+  - id: ai_009
+    label: Dify App API Key
+    regex: "app-[A-Za-z0-9]{32,}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [dify, DIFY_API_KEY, dify_app_key, x-app-code]
+    public_by_design: false
+    description: "Dify application API key (app-... format)"
+
+  - id: ai_010
+    label: Helicone API Key
+    regex: "sk-helicone-[A-Za-z0-9\\-]{30,}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [helicone, HELICONE_API_KEY]
+    public_by_design: false
+    description: "Helicone LLM observability proxy API key"
+
+  - id: ai_011
+    label: LlamaIndex Cloud Key
+    regex: "llx-[A-Za-z0-9]{40,}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [llamaindex, llama_index, LLAMA_CLOUD_API_KEY, llamacloud]
+    public_by_design: false
+    description: "LlamaIndex Cloud (LlamaCloud) API key"

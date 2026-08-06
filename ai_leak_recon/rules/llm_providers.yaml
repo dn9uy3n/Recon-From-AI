@@ -1,0 +1,227 @@
+# LLM Provider API Keys
+rules:
+  - id: llm_001
+    label: OpenAI API Key
+    regex: "sk-(?:proj-)?[A-Za-z0-9_-]{20,}"
+    severity: critical
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [openai, api_key, OPENAI_API_KEY, sk-]
+    denylist_patterns: ["sk-xxxx", "sk-your", "sk-test-", "sk-000", "sk-EXAMPLE"]
+    public_by_design: false
+    description: "OpenAI API key (sk- or sk-proj-)"
+
+  - id: llm_002
+    label: Anthropic API Key
+    regex: "sk-ant-(?:api03|admin01)-[A-Za-z0-9_\\-]{80,}"
+    severity: critical
+    entropy_min: 4.5
+    charset: base62
+    validator: null
+    context_keywords: [anthropic, claude, ANTHROPIC_API_KEY]
+    denylist_patterns: []
+    public_by_design: false
+    description: "Anthropic Claude API key"
+
+  - id: llm_003
+    label: Google AI / Gemini API Key
+    regex: "AIza[0-9A-Za-z\\-_]{35}"
+    severity: high
+    entropy_min: 3.5
+    charset: base62
+    validator: null
+    context_keywords: [google, gemini, maps, firebase, GOOGLE_API_KEY, GEMINI_API_KEY]
+    denylist_patterns: ["AIzaEXAMPLE", "AIzaSyD-"]
+    public_by_design: false
+    description: "Google API key (Gemini, Maps, Firebase Admin)"
+
+  - id: llm_004
+    label: Google AI API Key (Public / Firebase Web)
+    regex: "AIza[0-9A-Za-z\\-_]{35}"
+    severity: info
+    entropy_min: 3.5
+    charset: base62
+    validator: null
+    context_keywords: [firebase, firebaseConfig, apiKey]
+    public_by_design: true
+    description: "Firebase web API key — public by design, but signals Firebase usage"
+
+  - id: llm_005
+    label: Azure OpenAI Key
+    regex: "(?i)(?:azure[_\\-]?openai|openai[_\\-]?azure)[^\\n]{0,30}['\"][0-9a-f]{32}['\"]"
+    severity: critical
+    entropy_min: 4.0
+    charset: hex
+    validator: hex_len
+    context_keywords: [azure, AZURE_OPENAI_KEY, api_key]
+    public_by_design: false
+    description: "Azure OpenAI Service API key"
+
+  - id: llm_006
+    label: OpenRouter API Key
+    regex: "sk-or-v1-[A-Za-z0-9]{64}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [openrouter, OPENROUTER_API_KEY]
+    public_by_design: false
+
+  - id: llm_007
+    label: Cohere API Key
+    regex: "[A-Za-z0-9]{40}(?=[^A-Za-z0-9]|$)"
+    severity: high
+    entropy_min: 4.5
+    charset: base62
+    validator: null
+    context_keywords: [cohere, CO_API_KEY, COHERE_API_KEY]
+    public_by_design: false
+
+  - id: llm_008
+    label: Replicate API Token
+    regex: "r8_[A-Za-z0-9]{40}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [replicate, REPLICATE_API_TOKEN]
+    public_by_design: false
+
+  - id: llm_009
+    label: Together AI Key
+    regex: "(?i)together[^\\n]{0,30}['\"][A-Za-z0-9]{64}['\"]"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [together, TOGETHER_API_KEY]
+    public_by_design: false
+
+  - id: llm_010
+    label: Groq API Key
+    regex: "gsk_[A-Za-z0-9]{52}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [groq, GROQ_API_KEY]
+    public_by_design: false
+
+  - id: llm_011
+    label: HuggingFace Token
+    regex: "hf_[A-Za-z0-9]{34}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [huggingface, HF_TOKEN, HUGGINGFACE_HUB_TOKEN]
+    public_by_design: false
+
+  - id: llm_012
+    label: xAI / Grok API Key
+    regex: "xai-[A-Za-z0-9]{50,}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [xai, grok, XAI_API_KEY]
+    public_by_design: false
+
+  - id: llm_013
+    label: Mistral API Key
+    regex: "[A-Za-z0-9]{32}(?=[^A-Za-z0-9]|$)"
+    severity: high
+    entropy_min: 4.8
+    charset: base62
+    validator: null
+    context_keywords: [mistral, MISTRAL_API_KEY]
+    public_by_design: false
+
+  - id: llm_014
+    label: Perplexity AI API Key
+    regex: "pplx-[A-Za-z0-9]{48}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [perplexity, PERPLEXITY_API_KEY]
+    public_by_design: false
+
+  - id: llm_015
+    label: DeepSeek API Key
+    regex: "sk-[A-Za-z0-9]{48,}"
+    severity: high
+    entropy_min: 4.5
+    charset: base62
+    validator: null
+    context_keywords: [deepseek, DEEPSEEK_API_KEY]
+    denylist_patterns: ["sk-xxxx", "sk-your", "sk-test"]
+    public_by_design: false
+
+  - id: llm_016
+    label: ElevenLabs API Key
+    regex: "sk_[a-f0-9]{48,}"
+    severity: high
+    entropy_min: 4.0
+    charset: hex
+    validator: null
+    context_keywords: [elevenlabs, eleven_labs, ELEVENLABS_API_KEY, xi_api_key]
+    denylist_patterns: ["sk_xxxx", "sk_your", "sk_test"]
+    public_by_design: false
+    description: "ElevenLabs voice AI API key (sk_ prefix, lowercase hex)"
+
+  - id: llm_017
+    label: Fireworks AI API Key
+    regex: "fw_[A-Za-z0-9]{40,}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [fireworks, FIREWORKS_API_KEY, fireworks_ai]
+    public_by_design: false
+    description: "Fireworks AI LLM inference API key"
+
+  - id: llm_018
+    label: NVIDIA NIM / NGC API Key
+    regex: "nvapi-[A-Za-z0-9_\\-]{50,}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [nvidia, nim, ngc, NVIDIA_API_KEY, NIM_API_KEY]
+    public_by_design: false
+    description: "NVIDIA NIM inference or NGC personal API key"
+
+  - id: llm_019
+    label: Cerebras API Key
+    regex: "csk-[A-Za-z0-9]{40,}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [cerebras, CEREBRAS_API_KEY]
+    public_by_design: false
+    description: "Cerebras fast inference API key"
+
+  - id: llm_020
+    label: DeepInfra API Token
+    regex: "(?i)deepinfra[^\\n]{0,30}['\"]([A-Za-z0-9]{32,})['\"]"
+    severity: medium
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [deepinfra, DEEPINFRA_API_KEY, DEEPINFRA_TOKEN]
+    public_by_design: false
+    description: "DeepInfra serverless inference token"
+
+  - id: llm_021
+    label: Voyage AI API Key
+    regex: "pa-[A-Za-z0-9]{40,}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [voyage, voyageai, VOYAGE_API_KEY]
+    public_by_design: false
+    description: "Voyage AI embedding and reranking API key"

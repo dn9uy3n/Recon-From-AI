@@ -1,0 +1,78 @@
+rules:
+  - id: crypto_001
+    label: RSA Private Key
+    regex: "-----BEGIN RSA PRIVATE KEY-----"
+    severity: critical
+    entropy_min: 0.0
+    charset: printable
+    validator: pem
+    public_by_design: false
+    description: "RSA private key block"
+
+  - id: crypto_002
+    label: EC Private Key
+    regex: "-----BEGIN EC PRIVATE KEY-----"
+    severity: critical
+    entropy_min: 0.0
+    charset: printable
+    validator: pem
+    public_by_design: false
+
+  - id: crypto_003
+    label: OpenSSH Private Key
+    regex: "-----BEGIN OPENSSH PRIVATE KEY-----"
+    severity: critical
+    entropy_min: 0.0
+    charset: printable
+    validator: pem
+    public_by_design: false
+
+  - id: crypto_004
+    label: PKCS8 Private Key
+    regex: "-----BEGIN PRIVATE KEY-----"
+    severity: critical
+    entropy_min: 0.0
+    charset: printable
+    validator: pem
+    public_by_design: false
+
+  - id: crypto_005
+    label: PGP Private Key
+    regex: "-----BEGIN PGP PRIVATE KEY BLOCK-----"
+    severity: critical
+    entropy_min: 0.0
+    charset: printable
+    validator: null
+    public_by_design: false
+
+  - id: crypto_006
+    label: BIP39 Seed Phrase (12 words)
+    regex: "(?:(?:abandon|ability|able|about|above|absent|absorb|abstract|absurd|abuse|access|accident|account|accuse|achieve|acid|acoustic|acquire|across|act|action|actor|actress|actual|adapt|add|addict|address|adjust|admit|adult|advance|advice)[\\s,]+){11}[a-z]+"
+    severity: critical
+    entropy_min: 0.0
+    charset: printable
+    validator: null
+    context_keywords: [wallet, mnemonic, seed, bitcoin, ethereum, metamask]
+    public_by_design: false
+    description: "BIP39 mnemonic seed phrase — crypto wallet recovery"
+
+  - id: crypto_007
+    label: Ethereum Private Key
+    regex: "(?i)(?:private[_\\s]?key|PRIVATE_KEY)\\s*[=:]\\s*['\"]?(?:0x)?[0-9a-f]{64}['\"]?"
+    severity: critical
+    entropy_min: 4.0
+    charset: hex
+    validator: hex_len
+    context_keywords: [ethereum, eth, wallet, metamask, web3]
+    public_by_design: false
+
+  - id: crypto_008
+    label: TOTP / MFA Seed (otpauth)
+    regex: "otpauth://(?:totp|hotp)/[^?]+\\?[^\\s\"'<>]*secret=([A-Z2-7]{16,})"
+    severity: critical
+    entropy_min: 3.0
+    charset: printable
+    validator: null
+    context_keywords: [2fa, mfa, totp, authenticator, otp]
+    public_by_design: false
+    description: "OTP auth URI — contains MFA seed, allows bypassing 2FA"

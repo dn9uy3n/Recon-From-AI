@@ -1,0 +1,45 @@
+# AWS / Amazon Cloud Keys
+rules:
+  - id: aws_001
+    label: AWS Access Key ID
+    regex: "(?:A(?:KIA|SIA|GPA|IDA|ROA))[0-9A-Z]{16}"
+    severity: critical
+    entropy_min: 3.0
+    charset: alnum
+    validator: aws_account
+    context_keywords: [aws, AWS_ACCESS_KEY_ID, access_key, amazon]
+    denylist_patterns: ["AKIAIOSFODNN7EXAMPLE", "AKIAXXXXXXXX"]
+    public_by_design: false
+    description: "AWS Access Key ID — validator checks account ID encoded in characters 5-12"
+
+  - id: aws_002
+    label: AWS Secret Access Key
+    regex: "(?i)(?:aws[_\\-]?secret|secret[_\\-]?access[_\\-]?key)[^\\n]{0,20}['\"]?([0-9a-zA-Z/+]{40})['\"]?"
+    severity: critical
+    entropy_min: 4.5
+    charset: base64
+    validator: base64_len
+    context_keywords: [aws, secret_key, AWS_SECRET_ACCESS_KEY]
+    public_by_design: false
+    description: "AWS Secret Access Key (40 chars base64)"
+
+  - id: aws_003
+    label: AWS Session Token
+    regex: "(?i)(?:aws[_\\-]?session[_\\-]?token|AWS_SESSION_TOKEN)[^\\n]{0,20}['\"]?([A-Za-z0-9/+=]{100,})['\"]?"
+    severity: critical
+    entropy_min: 4.5
+    charset: base64
+    validator: null
+    context_keywords: [session_token, temporary, STS]
+    public_by_design: false
+
+  - id: aws_004
+    label: S3 Presigned URL (active)
+    regex: "https://[a-z0-9.-]+\\.s3(?:[.-][a-z0-9-]+)?\\.amazonaws\\.com/[^\\s\"'<>]+X-Amz-Signature=[A-Za-z0-9%]{64}"
+    severity: high
+    entropy_min: 0.0
+    charset: printable
+    validator: presigned_url
+    context_keywords: [X-Amz-Signature, X-Amz-Expires, X-Amz-Credential]
+    public_by_design: false
+    description: "S3 presigned URL — may still be active based on expiry"

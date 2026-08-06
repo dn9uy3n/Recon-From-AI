@@ -1,0 +1,40 @@
+rules:
+  - id: k8s_001
+    label: Kubernetes Service Account Token (JWT)
+    regex: "eyJhbGciOiJSUzI1NiIsImtpZCI[A-Za-z0-9_\\-]{50,}\\.[A-Za-z0-9_\\-]{50,}\\.[A-Za-z0-9_\\-]{50,}"
+    severity: critical
+    entropy_min: 0.0
+    charset: base62
+    validator: jwt
+    context_keywords: [kubernetes, k8s, serviceaccount, kube]
+    public_by_design: false
+
+  - id: k8s_002
+    label: kubeconfig cluster token or client-certificate-data
+    regex: "(?i)(?:client-certificate-data|token)\\s*:\\s*[A-Za-z0-9+/=]{40,}"
+    severity: critical
+    entropy_min: 4.0
+    charset: base64
+    validator: null
+    context_keywords: [kubeconfig, apiVersion, clusters, users]
+    public_by_design: false
+
+  - id: k8s_003
+    label: HashiCorp Vault Token
+    regex: "(?:hvs\\.|s\\.)[A-Za-z0-9]{24,}"
+    severity: critical
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [vault, VAULT_TOKEN, HashiCorp]
+    public_by_design: false
+
+  - id: k8s_004
+    label: Consul ACL Token
+    regex: "(?i)consul[^\\n]{0,30}['\"]([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})['\"]"
+    severity: high
+    entropy_min: 3.5
+    charset: hex
+    validator: null
+    context_keywords: [consul, CONSUL_HTTP_TOKEN, acl_token]
+    public_by_design: false

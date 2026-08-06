@@ -1,0 +1,467 @@
+# AI Platform Registry
+# Fields: name, url_patterns, share_id_regex, api_endpoint, requires_js, deindexed_since, category
+
+platforms:
+  # --- Chat / Conversation Share ---
+  - name: chatgpt
+    category: chat
+    url_patterns:
+      - "chatgpt.com/share/{id}"
+      - "chat.openai.com/share/{id}"
+    share_id_regex: "[0-9a-f-]{36}"
+    api_endpoint: "https://chatgpt.com/backend-api/share/{id}"
+    requires_js: false
+    deindexed_since: "2025-08"
+    notes: "Conversations made public via Share button. De-indexed from Google Aug 2025 but still accessible + in Wayback."
+
+  - name: claude_anthropic
+    category: chat
+    url_patterns:
+      - "claude.ai/share/{id}"
+    share_id_regex: "[0-9a-f-]{36}"
+    api_endpoint: null
+    requires_js: true
+    deindexed_since: "2025-08"
+
+  - name: claude_artifact
+    category: artifact
+    url_patterns:
+      - "claude.ai/artifacts/{id}"
+    share_id_regex: "[0-9a-f-]{36}"
+    api_endpoint: null
+    requires_js: true
+    deindexed_since: null
+    notes: "Published artifacts — HTML/React pages, often contain API keys in embedded code"
+
+  - name: gemini
+    category: chat
+    url_patterns:
+      - "gemini.google.com/share/{id}"
+      - "bard.google.com/share/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{20,}"
+    requires_js: true
+    deindexed_since: null
+
+  - name: grok
+    category: chat
+    url_patterns:
+      - "grok.com/share/{id}"
+      - "x.com/i/grok/share/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{20,}"
+    requires_js: true
+    deindexed_since: null
+
+  - name: perplexity
+    category: chat
+    url_patterns:
+      - "perplexity.ai/search/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{20,}"
+    requires_js: false
+    deindexed_since: null
+
+  - name: perplexity_pages
+    category: artifact
+    url_patterns:
+      - "perplexity.ai/page/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{20,}"
+    requires_js: false
+    deindexed_since: null
+    notes: "Perplexity Pages — long-form published docs, often contain system prompts"
+
+  - name: copilot_microsoft
+    category: chat
+    url_patterns:
+      - "copilot.microsoft.com/share/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{30,}"
+    requires_js: true
+    deindexed_since: null
+
+  - name: deepseek
+    category: chat
+    url_patterns:
+      - "chat.deepseek.com/share/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{20,}"
+    requires_js: false
+    deindexed_since: null
+
+  - name: mistral_lechat
+    category: chat
+    url_patterns:
+      - "chat.mistral.ai/share/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{20,}"
+    requires_js: false
+    deindexed_since: null
+
+  - name: qwen
+    category: chat
+    url_patterns:
+      - "tongyi.aliyun.com/qianwen/share/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{20,}"
+    requires_js: true
+    deindexed_since: null
+
+  - name: kimi
+    category: chat
+    url_patterns:
+      - "kimi.moonshot.cn/share/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{20,}"
+    requires_js: false
+    deindexed_since: null
+
+  - name: meta_ai
+    category: chat
+    url_patterns:
+      - "meta.ai/share/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{20,}"
+    requires_js: true
+    deindexed_since: null
+
+  - name: manus
+    category: chat
+    url_patterns:
+      - "manus.im/share/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{20,}"
+    requires_js: true
+    deindexed_since: null
+
+  - name: poe
+    category: chat
+    url_patterns:
+      - "poe.com/s/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{20,}"
+    requires_js: false
+    deindexed_since: null
+
+  - name: you_com
+    category: chat
+    url_patterns:
+      - "you.com/search?q=*&fromSearchBar=true&tbm=youchat"
+    share_id_regex: null
+    requires_js: true
+    deindexed_since: null
+
+  - name: phind
+    category: chat
+    url_patterns:
+      - "phind.com/search?q={id}"
+      - "phind.com/agent?cache={id}"
+    share_id_regex: "[A-Za-z0-9_-]{20,}"
+    requires_js: false
+    deindexed_since: null
+
+  # --- Custom Bots / GPT Store ---
+  - name: gpt_store
+    category: custom_bot
+    url_patterns:
+      - "chatgpt.com/g/g-{id}"
+    share_id_regex: "[A-Za-z0-9_-]{10,}"
+    requires_js: true
+    deindexed_since: null
+    notes: "GPT Store — system prompt and knowledge files often extractable"
+
+  - name: poe_bot
+    category: custom_bot
+    url_patterns:
+      - "poe.com/{botname}"
+    share_id_regex: "[A-Za-z0-9_-]{3,}"
+    requires_js: false
+    deindexed_since: null
+
+  # --- Notebook / Document AI ---
+  - name: notebooklm
+    category: notebook
+    url_patterns:
+      - "notebooklm.google.com/notebooklm.google.com/notebook/{id}"
+      - "notebooklm.google/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{20,}"
+    requires_js: true
+    deindexed_since: null
+    notes: "Sources uploaded to NotebookLM may be extractable from public share"
+
+  - name: gamma_app
+    category: notebook
+    url_patterns:
+      - "gamma.app/public/{id}"
+      - "gamma.app/docs/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{10,}"
+    requires_js: false
+    deindexed_since: null
+
+  # --- Dev / ML Hosting ---
+  - name: huggingface_spaces
+    category: dev
+    url_patterns:
+      - "huggingface.co/spaces/{user}/{repo}"
+      - "*.hf.space"
+      - "*.gradio.live"
+    share_id_regex: null
+    requires_js: false
+    deindexed_since: null
+    notes: "Gradio share links (*.gradio.live) are temporary but often indexed. HF Spaces contain env vars in settings."
+
+  - name: huggingface_dataset
+    category: dev
+    url_patterns:
+      - "huggingface.co/datasets/{user}/{repo}"
+    share_id_regex: null
+    requires_js: false
+    deindexed_since: null
+    notes: "Datasets can contain exported chat logs"
+
+  - name: colab
+    category: dev
+    url_patterns:
+      - "colab.research.google.com/drive/{id}"
+      - "colab.research.google.com/gist/{user}/{id}"
+      - "colab.research.google.com/github/{user}/{repo}"
+    share_id_regex: "[A-Za-z0-9_-]{20,}"
+    requires_js: true
+    deindexed_since: null
+
+  - name: kaggle_notebook
+    category: dev
+    url_patterns:
+      - "kaggle.com/code/{user}/{notebook}"
+    share_id_regex: null
+    requires_js: false
+    deindexed_since: null
+
+  - name: replit
+    category: dev
+    url_patterns:
+      - "replit.com/@{user}/{repl}"
+      - "replit.com/t/{team}/{repl}"
+    share_id_regex: null
+    requires_js: false
+    deindexed_since: null
+
+  - name: streamlit_cloud
+    category: dev
+    url_patterns:
+      - "*.streamlit.app"
+    share_id_regex: null
+    requires_js: false
+    deindexed_since: null
+
+  - name: vercel_preview
+    category: dev
+    url_patterns:
+      - "*.vercel.app"
+    share_id_regex: null
+    requires_js: false
+    deindexed_since: null
+
+  # --- Prompt Markets ---
+  - name: flowgpt
+    category: prompt
+    url_patterns:
+      - "flowgpt.com/p/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{10,}"
+    requires_js: false
+    deindexed_since: null
+
+  - name: prompthero
+    category: prompt
+    url_patterns:
+      - "prompthero.com/prompt/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{10,}"
+    requires_js: false
+    deindexed_since: null
+
+  # --- Self-hosted AI infra (C7 hostintel targets) ---
+  - name: open_webui
+    category: selfhosted
+    url_patterns:
+      - "*/api/config"
+    fingerprints:
+      - title: "Open WebUI"
+      - path: "/api/version"
+    default_port: 3000
+    requires_js: false
+
+  - name: ollama
+    category: selfhosted
+    url_patterns:
+      - "*/api/tags"
+    fingerprints:
+      - port: 11434
+      - path: "/api/tags"
+    default_port: 11434
+    requires_js: false
+    notes: "Zero-auth by default. /api/tags lists models. /api/chat has chat history sometimes."
+
+  - name: langflow
+    category: selfhosted
+    url_patterns:
+      - "*/api/v1/flows"
+    fingerprints:
+      - title: "Langflow"
+      - path: "/api/v1/flows"
+    default_port: 7860
+    notes: "Flow JSON export contains plaintext API keys"
+
+  - name: flowise
+    category: selfhosted
+    url_patterns:
+      - "*/api/v1/chatflows"
+    fingerprints:
+      - title: "Flowise"
+      - path: "/api/v1/chatflows"
+    default_port: 3000
+
+  - name: anythingllm
+    category: selfhosted
+    url_patterns:
+      - "*/api/docs"
+    fingerprints:
+      - title: "AnythingLLM"
+    default_port: 3001
+
+  - name: qdrant
+    category: vector_db
+    url_patterns:
+      - "*/collections"
+    fingerprints:
+      - port: 6333
+      - path: "/collections"
+    default_port: 6333
+    notes: "Vector DB — contains RAG chunks of internal documents"
+
+  - name: chroma
+    category: vector_db
+    url_patterns:
+      - "*/api/v1/collections"
+    fingerprints:
+      - port: 8000
+      - path: "/api/v1/collections"
+    default_port: 8000
+
+  - name: weaviate
+    category: vector_db
+    url_patterns:
+      - "*/v1/schema"
+    fingerprints:
+      - port: 8080
+      - path: "/v1/schema"
+    default_port: 8080
+
+  # --- AI App Builders / Code Generators ---
+  - name: bolt_new
+    category: artifact
+    url_patterns:
+      - "bolt.new/~/..."
+    share_id_regex: "[A-Za-z0-9_-]{10,}"
+    requires_js: true
+    deindexed_since: null
+    notes: "AI-generated full-stack apps — frequently contain hardcoded API keys in embedded code"
+
+  - name: v0_dev
+    category: artifact
+    url_patterns:
+      - "v0.dev/r/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{10,}"
+    requires_js: true
+    deindexed_since: null
+    notes: "Vercel UI component generator — public shares contain component code with env var usage"
+
+  - name: lovable_dev
+    category: artifact
+    url_patterns:
+      - "lovable.dev/projects/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{10,}"
+    requires_js: true
+    deindexed_since: null
+    notes: "AI full-stack app builder — project settings can expose Supabase/API keys"
+
+  # --- Chat (additional) ---
+  - name: character_ai
+    category: chat
+    url_patterns:
+      - "character.ai/c/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{20,}"
+    requires_js: true
+    deindexed_since: null
+    notes: "Character.AI — high share volume; shared chats and bot system prompts frequently indexed"
+
+  # --- Custom Bot Store (additional) ---
+  - name: coze
+    category: custom_bot
+    url_patterns:
+      - "coze.com/s/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{20,}"
+    requires_js: true
+    deindexed_since: null
+    notes: "ByteDance Coze bot store — bot system prompts and knowledge base content accessible via share"
+
+  # --- AI Media Generation ---
+  - name: elevenlabs
+    category: media
+    url_patterns:
+      - "elevenlabs.io/share/{id}"
+    share_id_regex: "[A-Za-z0-9_-]{20,}"
+    requires_js: false
+    deindexed_since: null
+    notes: "Voice cloning / TTS platform — share links expose voice IDs, sometimes system prompt context"
+
+  - name: midjourney_web
+    category: media
+    url_patterns:
+      - "midjourney.com/app/jobs/{id}"
+    share_id_regex: "[0-9a-f-]{36}"
+    requires_js: true
+    deindexed_since: null
+    notes: "Midjourney web app — public job pages include full prompt metadata"
+
+  # --- Self-Hosted AI (additional) ---
+  - name: dify
+    category: selfhosted
+    url_patterns:
+      - "cloud.dify.ai/apps/{id}"
+    fingerprints:
+      - title: "Dify"
+      - path: "/api/explore/apps"
+    default_port: 80
+    requires_js: true
+    deindexed_since: null
+    notes: "LLM orchestration framework — self-hosted and cloud; app API keys exposed via /api/apps endpoint"
+
+  - name: lm_studio
+    category: selfhosted
+    url_patterns:
+      - "*/v1/models"
+    fingerprints:
+      - port: 1234
+      - path: "/v1/models"
+    default_port: 1234
+    requires_js: false
+    notes: "LM Studio local inference server — zero-auth OpenAI-compatible API on port 1234 by default"
+
+  - name: jan_ai
+    category: selfhosted
+    url_patterns:
+      - "*/v1/models"
+    fingerprints:
+      - port: 1337
+      - path: "/v1/models"
+    default_port: 1337
+    requires_js: false
+    notes: "Jan.ai local inference — zero-auth OpenAI-compatible API on port 1337 by default"
+
+  # --- AI Developer Tooling ---
+  - name: windsurf
+    category: tool
+    url_patterns: []
+    fingerprints:
+      - filename: ".windsurfrules"
+    requires_js: false
+    deindexed_since: null
+    notes: "Windsurf/Codeium AI IDE — .windsurfrules files contain system prompts and sometimes API keys"
+
+  - name: continue_dev
+    category: tool
+    url_patterns: []
+    fingerprints:
+      - filename: ".continue/config.json"
+    requires_js: false
+    deindexed_since: null
+    notes: "Continue.dev AI coding assistant — config.json holds provider API keys (OpenAI, Anthropic, etc.)"

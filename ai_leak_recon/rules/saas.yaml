@@ -1,0 +1,178 @@
+rules:
+  - id: saas_001
+    label: Slack Bot Token (xoxb-)
+    regex: "xoxb-[0-9]{10,13}-[0-9]{10,13}-[A-Za-z0-9]{24}"
+    severity: critical
+    entropy_min: 3.5
+    charset: alnum
+    validator: slack
+    context_keywords: [slack, SLACK_BOT_TOKEN, xoxb]
+    public_by_design: false
+
+  - id: saas_002
+    label: Slack User/App Token
+    regex: "xox[aprs]-[0-9A-Za-z-]{10,}"
+    severity: high
+    entropy_min: 3.5
+    charset: alnum
+    validator: slack
+    public_by_design: false
+
+  - id: saas_003
+    label: Slack Incoming Webhook
+    regex: "https://hooks\\.slack\\.com/services/T[0-9A-Z]{8,}/B[0-9A-Z]{8,}/[0-9A-Za-z]{24}"
+    severity: high
+    entropy_min: 0.0
+    charset: printable
+    validator: null
+    public_by_design: false
+
+  - id: saas_004
+    label: Discord Bot Token
+    regex: "[MN][A-Za-z0-9]{23}\\.[A-Za-z0-9_-]{6}\\.[A-Za-z0-9_-]{27}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [discord, BOT_TOKEN, DISCORD_TOKEN]
+    public_by_design: false
+
+  - id: saas_005
+    label: Discord Webhook URL
+    regex: "https://discord(?:app)?\\.com/api/webhooks/[0-9]{17,19}/[A-Za-z0-9_\\-]{68}"
+    severity: medium
+    entropy_min: 0.0
+    charset: printable
+    validator: null
+    public_by_design: false
+
+  - id: saas_006
+    label: Telegram Bot Token
+    regex: "[0-9]{8,10}:[A-Za-z0-9_\\-]{35}"
+    severity: high
+    entropy_min: 3.5
+    charset: base62
+    validator: null
+    context_keywords: [telegram, bot, TELEGRAM_TOKEN, BOT_TOKEN]
+    public_by_design: false
+
+  - id: saas_007
+    label: Stripe Live Secret Key (CRITICAL)
+    regex: "sk_live_[0-9a-zA-Z]{24,}"
+    severity: critical
+    entropy_min: 3.8
+    charset: base62
+    validator: stripe
+    context_keywords: [stripe, STRIPE_SECRET_KEY, payment]
+    public_by_design: false
+
+  - id: saas_008
+    label: Stripe Test Secret Key
+    regex: "sk_test_[0-9a-zA-Z]{24,}"
+    severity: medium
+    entropy_min: 3.5
+    charset: base62
+    validator: stripe
+    public_by_design: false
+
+  - id: saas_009
+    label: Stripe Publishable Key (Public by design)
+    regex: "pk_(?:live|test)_[0-9a-zA-Z]{24,}"
+    severity: info
+    entropy_min: 0.0
+    charset: base62
+    validator: null
+    public_by_design: true
+
+  - id: saas_010
+    label: Twilio Account SID + Auth Token
+    regex: "AC[a-f0-9]{32}"
+    severity: high
+    entropy_min: 4.0
+    charset: hex
+    validator: null
+    context_keywords: [twilio, TWILIO_AUTH_TOKEN, TWILIO_ACCOUNT_SID]
+    public_by_design: false
+
+  - id: saas_011
+    label: SendGrid API Key
+    regex: "SG\\.[A-Za-z0-9_\\-]{22}\\.[A-Za-z0-9_\\-]{43}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [sendgrid, SENDGRID_API_KEY, email]
+    public_by_design: false
+
+  - id: saas_012
+    label: Notion Integration Token
+    regex: "secret_[A-Za-z0-9]{43}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [notion, NOTION_TOKEN, integration]
+    public_by_design: false
+
+  - id: saas_013
+    label: Airtable Personal Access Token
+    regex: "pat[A-Za-z0-9]{14}\\.[A-Za-z0-9]{64}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [airtable, AIRTABLE_API_KEY]
+    public_by_design: false
+
+  - id: saas_014
+    label: Cloudflare API Token
+    regex: "[A-Za-z0-9_\\-]{40}"
+    severity: high
+    entropy_min: 4.8
+    charset: base62
+    validator: null
+    context_keywords: [cloudflare, CLOUDFLARE_API_TOKEN, CF_API_TOKEN]
+    public_by_design: false
+
+  - id: saas_015
+    label: Algolia Admin API Key
+    regex: "(?i)algolia[^\\n]{0,30}['\"]([a-f0-9]{32})['\"]"
+    severity: high
+    entropy_min: 4.0
+    charset: hex
+    validator: null
+    context_keywords: [algolia, ALGOLIA_API_KEY, admin]
+    public_by_design: false
+
+  - id: saas_016
+    label: Algolia Search Key (Public by design)
+    regex: "[a-f0-9]{32}"
+    severity: info
+    entropy_min: 3.5
+    charset: hex
+    validator: null
+    context_keywords: [algolia, searchApiKey, NEXT_PUBLIC_ALGOLIA]
+    public_by_design: true
+
+  - id: saas_017
+    label: Pinecone API Key
+    regex: "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+    severity: high
+    entropy_min: 3.0
+    charset: hex
+    validator: null
+    context_keywords: [pinecone, PINECONE_API_KEY, pinecone_index, pinecone_env]
+    denylist_patterns: ["00000000-0000-0000-0000-000000000000", "xxxxxxxx-xxxx"]
+    public_by_design: false
+    description: "Pinecone vector database API key (UUID v4 format)"
+
+  - id: saas_018
+    label: Arize / Phoenix API Key
+    regex: "ari-[A-Za-z0-9]{30,}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [arize, phoenix, ARIZE_API_KEY, PHOENIX_API_KEY, arize_space_key]
+    public_by_design: false
+    description: "Arize AI / Phoenix LLM observability platform API key"

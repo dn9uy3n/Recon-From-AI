@@ -1,0 +1,54 @@
+# Backend-as-a-Service
+rules:
+  - id: baas_001
+    label: Supabase Service Role Key (CRITICAL — bypasses RLS)
+    regex: "(?:service_role|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+)"
+    severity: critical
+    entropy_min: 0.0
+    charset: base62
+    validator: supabase_jwt
+    context_keywords: [supabase, service_role, SUPABASE_SERVICE_ROLE_KEY]
+    public_by_design: false
+    description: "Supabase service_role JWT — bypasses Row Level Security on entire database"
+
+  - id: baas_002
+    label: Supabase Anon Key (Public by design)
+    regex: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+"
+    severity: info
+    entropy_min: 0.0
+    charset: base62
+    validator: supabase_jwt
+    context_keywords: [supabase, anon, NEXT_PUBLIC_SUPABASE_ANON_KEY]
+    public_by_design: true
+    description: "Supabase anon key — public by design. Flag only to note Supabase usage."
+
+  - id: baas_003
+    label: Supabase Project Token (sbp_)
+    regex: "sbp_[A-Za-z0-9]{40}"
+    severity: critical
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [supabase, management, SUPABASE_ACCESS_TOKEN]
+    public_by_design: false
+    description: "Supabase management API token — full project control"
+
+  - id: baas_004
+    label: Firebase Admin SDK Private Key
+    regex: "-----BEGIN PRIVATE KEY-----[\\s\\S]{100,}-----END PRIVATE KEY-----"
+    severity: critical
+    entropy_min: 0.0
+    charset: base64
+    validator: pem
+    context_keywords: [firebase, admin, service_account]
+    public_by_design: false
+
+  - id: baas_005
+    label: Firebase Config (public — signals project)
+    regex: "firebaseConfig\\s*=\\s*\\{[^}]+apiKey"
+    severity: info
+    entropy_min: 0.0
+    charset: printable
+    validator: null
+    context_keywords: [firebase, initializeApp]
+    public_by_design: true

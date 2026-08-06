@@ -1,0 +1,66 @@
+rules:
+  - id: db_001
+    label: PostgreSQL Connection String (with credentials)
+    regex: "postgres(?:ql)?://[^:\\s]+:[^@\\s]+@[^\\s\"'<>]+"
+    severity: critical
+    entropy_min: 0.0
+    charset: printable
+    validator: null
+    context_keywords: [DATABASE_URL, postgres, postgresql]
+    public_by_design: false
+
+  - id: db_002
+    label: MySQL Connection String
+    regex: "mysql://[^:\\s]+:[^@\\s]+@[^\\s\"'<>]+"
+    severity: critical
+    entropy_min: 0.0
+    charset: printable
+    validator: null
+    public_by_design: false
+
+  - id: db_003
+    label: MongoDB Connection String (with credentials)
+    regex: "mongodb(?:\\+srv)?://[^:\\s]+:[^@\\s]+@[^\\s\"'<>]+"
+    severity: critical
+    entropy_min: 0.0
+    charset: printable
+    validator: null
+    context_keywords: [MONGODB_URI, MONGO_URL]
+    public_by_design: false
+
+  - id: db_004
+    label: Redis Connection String (with password)
+    regex: "redis(?:s)?://:[^@\\s]+@[^\\s\"'<>]+"
+    severity: critical
+    entropy_min: 0.0
+    charset: printable
+    validator: null
+    public_by_design: false
+
+  - id: db_005
+    label: Snowflake Connection
+    regex: "(?i)snowflake[^\\n]{0,50}(?:password|private_key)[^\\n]{0,20}['\"][^'\"]{8,}['\"]"
+    severity: critical
+    entropy_min: 3.0
+    charset: printable
+    validator: null
+    public_by_design: false
+
+  - id: db_006
+    label: Databricks Personal Access Token
+    regex: "dapi[A-Za-z0-9]{32}"
+    severity: critical
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [databricks, DATABRICKS_TOKEN, dapi]
+    public_by_design: false
+
+  - id: db_007
+    label: Elasticsearch URL with credentials
+    regex: "https?://[^:\\s]+:[^@\\s]+@[^\\s\"'<>]+:9200"
+    severity: critical
+    entropy_min: 0.0
+    charset: printable
+    validator: null
+    public_by_design: false

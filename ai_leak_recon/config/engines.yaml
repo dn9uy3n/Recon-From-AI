@@ -1,0 +1,88 @@
+# Search Engine Adapter Registry
+engines:
+  - id: google_cse
+    name: "Google Custom Search"
+    type: api
+    base_url: "https://www.googleapis.com/customsearch/v1"
+    quota_per_day: 100
+    results_per_query: 10
+    max_results: 100
+    requires_key: true
+    key_env: "GOOGLE_CSE_API_KEY"
+    cx_env: "GOOGLE_CSE_CX"
+    supports_date_restrict: true
+    date_restrict_param: "dateRestrict"
+    enabled: true
+
+  - id: serpapi
+    name: "SerpAPI"
+    type: api
+    base_url: "https://serpapi.com/search"
+    quota_per_day: 100
+    results_per_query: 100
+    max_results: 1000
+    requires_key: true
+    key_env: "SERPAPI_KEY"
+    supports_date_restrict: true
+    enabled: false
+
+  - id: brave
+    name: "Brave Search"
+    type: api
+    base_url: "https://api.search.brave.com/res/v1/web/search"
+    quota_per_day: 2000
+    results_per_query: 20
+    max_results: 200
+    requires_key: true
+    key_env: "BRAVE_SEARCH_KEY"
+    supports_date_restrict: false
+    enabled: true
+    notes: "Independent index — finds content Google has suppressed"
+
+  - id: bing
+    name: "Bing Web Search"
+    type: api
+    base_url: "https://api.bing.microsoft.com/v7.0/search"
+    quota_per_day: 1000
+    results_per_query: 50
+    max_results: 500
+    requires_key: true
+    key_env: "BING_SEARCH_KEY"
+    supports_date_restrict: true
+    enabled: false
+
+  - id: ddg
+    name: "DuckDuckGo"
+    type: scrape
+    base_url: "https://html.duckduckgo.com/html/"
+    quota_per_day: null
+    results_per_query: 30
+    max_results: 30
+    requires_key: false
+    supports_date_restrict: false
+    enabled: true
+    notes: "No advanced operators like intext:. Translate to keyword-only queries."
+
+  - id: yandex
+    name: "Yandex"
+    type: api
+    base_url: "https://yandex.com/search/xml"
+    quota_per_day: 10000
+    results_per_query: 50
+    max_results: 1000
+    requires_key: true
+    key_env: "YANDEX_XML_KEY"
+    supports_date_restrict: true
+    enabled: false
+
+  - id: mojeek
+    name: "Mojeek"
+    type: api
+    base_url: "https://www.mojeek.com/search"
+    quota_per_day: null
+    results_per_query: 10
+    max_results: 50
+    requires_key: false
+    supports_date_restrict: false
+    enabled: true
+    notes: "Independent UK index"

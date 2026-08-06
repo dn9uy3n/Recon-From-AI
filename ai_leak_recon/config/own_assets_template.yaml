@@ -1,0 +1,31 @@
+# Template — copy to own_assets.yaml and fill in for ownership attribution
+# This file is NEVER committed to git (add to .gitignore)
+
+organization: "Your Org Name"
+domains:
+  - example.com
+  - example.net
+
+# Cloud account identifiers
+aws_account_ids:
+  - "123456789012"
+gcp_project_ids:
+  - "my-project-id"
+azure_tenant_ids:
+  - "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+
+# SaaS identifiers
+github_orgs:
+  - myorg
+stripe_account_ids:
+  - "acct_xxxxxxxx"
+slack_workspace_ids:
+  - "T00000000"
+supabase_project_refs:
+  - "abcdefghijklmnop"
+
+# Known-public keys (these are yours, used for ownership matching, NOT for testing)
+# Do NOT put actual secret values here — use prefixes only
+own_key_prefixes:
+  - "sk-ant-api03-"   # your Anthropic keys start with this prefix
+  - "AKIA123456"       # your AWS account's AKIA prefix (first 12 chars)

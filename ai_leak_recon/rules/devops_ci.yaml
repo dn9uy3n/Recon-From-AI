@@ -1,0 +1,91 @@
+rules:
+  - id: ci_001
+    label: GitHub Personal Access Token
+    regex: "gh[pousr]_[A-Za-z0-9]{36,255}"
+    severity: critical
+    entropy_min: 4.0
+    charset: base62
+    validator: github_crc32
+    context_keywords: [github, GH_TOKEN, GITHUB_TOKEN, github_pat]
+    denylist_patterns: ["ghp_EXAMPLE", "ghs_xxxx"]
+    public_by_design: false
+    description: "GitHub PAT/OAuth/Server/User/Refresh token — CRC32 checksum in last 6 chars"
+
+  - id: ci_002
+    label: GitHub App Private Key
+    regex: "-----BEGIN RSA PRIVATE KEY-----[\\s\\S]{100,}-----END RSA PRIVATE KEY-----"
+    severity: critical
+    entropy_min: 0.0
+    charset: base64
+    validator: pem
+    context_keywords: [github, app, private_key, GITHUB_APP_PRIVATE_KEY]
+    public_by_design: false
+
+  - id: ci_003
+    label: GitLab Token
+    regex: "glpat-[0-9A-Za-z\\-_]{20}"
+    severity: critical
+    entropy_min: 3.8
+    charset: base62
+    validator: null
+    context_keywords: [gitlab, GITLAB_TOKEN, CI_JOB_TOKEN]
+    public_by_design: false
+
+  - id: ci_004
+    label: npm Auth Token
+    regex: "npm_[A-Za-z0-9]{36}"
+    severity: high
+    entropy_min: 4.0
+    charset: base62
+    validator: null
+    context_keywords: [npm, _authToken, NPM_TOKEN, .npmrc]
+    public_by_design: false
+
+  - id: ci_005
+    label: PyPI Token
+    regex: "pypi-AgEI[A-Za-z0-9+/=]{50,}"
+    severity: high
+    entropy_min: 4.0
+    charset: base64
+    validator: null
+    context_keywords: [pypi, twine, TWINE_PASSWORD]
+    public_by_design: false
+
+  - id: ci_006
+    label: Docker Registry Token
+    regex: "dckr_pat_[A-Za-z0-9_\\-]{27}"
+    severity: high
+    entropy_min: 3.5
+    charset: base62
+    validator: null
+    context_keywords: [docker, registry, DOCKER_PASSWORD]
+    public_by_design: false
+
+  - id: ci_007
+    label: .npmrc _authToken or password
+    regex: "_authToken\\s*=\\s*[A-Za-z0-9+/=_\\-]{20,}"
+    severity: high
+    entropy_min: 3.5
+    charset: base64
+    validator: null
+    context_keywords: [.npmrc, registry, authToken]
+    public_by_design: false
+
+  - id: ci_008
+    label: .netrc machine password
+    regex: "machine\\s+[^\\s]+\\s+login\\s+[^\\s]+\\s+password\\s+[^\\s]+"
+    severity: high
+    entropy_min: 0.0
+    charset: printable
+    validator: null
+    public_by_design: false
+
+  - id: ci_009
+    label: CircleCI API Token
+    regex: "(?i)circle(?:ci)?[^\\n]{0,30}['\"]([a-f0-9]{40})['\"]"
+    severity: high
+    entropy_min: 4.0
+    charset: hex
+    validator: null
+    context_keywords: [circleci, CIRCLE_TOKEN]
+    public_by_design: false

@@ -1,0 +1,61 @@
+# Vietnam-specific PII
+rules:
+  - id: vn_001
+    label: Vietnam CCCD (Citizen ID 12 digits)
+    regex: "\\b(0[0-9]{2}[0-9]{9})\\b"
+    severity: high
+    entropy_min: 0.0
+    charset: alnum
+    validator: vn_cccd
+    context_keywords: [CCCD, căn cước, citizen, id, chứng minh]
+    public_by_design: false
+    description: "Vietnam 12-digit CCCD — validator checks province code (3 digits) and gender/century digit"
+
+  - id: vn_002
+    label: Vietnam CMND (Old 9-digit ID)
+    regex: "\\b([0-9]{9})\\b"
+    severity: medium
+    entropy_min: 0.0
+    charset: alnum
+    validator: null
+    context_keywords: [CMND, chứng minh nhân dân, id card]
+    public_by_design: false
+
+  - id: vn_003
+    label: Vietnam Phone Number
+    regex: "(?:(?:\\+84|0084|84)?[\\s\\-.]?)(?:3[2-9]|5[6-9]|7[0-9]|8[0-9]|9[0-9])[\\s\\-.]?[0-9]{3}[\\s\\-.]?[0-9]{4}"
+    severity: medium
+    entropy_min: 0.0
+    charset: alnum
+    validator: null
+    public_by_design: false
+
+  - id: vn_004
+    label: Vietnam Tax Code (MST)
+    regex: "\\b([0-9]{10}(?:-[0-9]{3})?)\\b"
+    severity: medium
+    entropy_min: 0.0
+    charset: alnum
+    validator: null
+    context_keywords: [MST, mã số thuế, tax, TIN]
+    public_by_design: false
+
+  - id: vn_005
+    label: Vietnam Social Insurance Code (BHXH)
+    regex: "\\b([0-9]{10})\\b"
+    severity: high
+    entropy_min: 0.0
+    charset: alnum
+    validator: null
+    context_keywords: [BHXH, bảo hiểm xã hội, social insurance]
+    public_by_design: false
+
+  - id: vn_006
+    label: Vietnam Passport Number
+    regex: "\\b([A-Z][0-9]{7,8})\\b"
+    severity: high
+    entropy_min: 0.0
+    charset: alnum
+    validator: null
+    context_keywords: [passport, hộ chiếu, HC]
+    public_by_design: false

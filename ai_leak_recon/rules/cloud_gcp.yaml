@@ -1,0 +1,31 @@
+# Google Cloud Platform
+rules:
+  - id: gcp_001
+    label: GCP Service Account JSON
+    regex: "\"type\"\\s*:\\s*\"service_account\""
+    severity: critical
+    entropy_min: 0.0
+    charset: printable
+    validator: null
+    context_keywords: [private_key, client_email, project_id]
+    public_by_design: false
+    description: "GCP SA JSON block — look for surrounding private_key and client_email"
+
+  - id: gcp_002
+    label: GCP Service Account Private Key
+    regex: "-----BEGIN RSA PRIVATE KEY-----[\\s\\S]{100,}-----END RSA PRIVATE KEY-----"
+    severity: critical
+    entropy_min: 0.0
+    charset: base64
+    validator: pem
+    context_keywords: [service_account, gcp, google, private_key]
+    public_by_design: false
+
+  - id: gcp_003
+    label: GCS Signed URL
+    regex: "https://storage\\.googleapis\\.com/[^\\s\"'<>]+X-Goog-Signature=[A-Za-z0-9%]{64}"
+    severity: high
+    entropy_min: 0.0
+    charset: printable
+    validator: presigned_url
+    public_by_design: false

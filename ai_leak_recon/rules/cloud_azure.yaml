@@ -1,0 +1,29 @@
+rules:
+  - id: azure_001
+    label: Azure Storage SAS Token
+    regex: "(?:sig=)[A-Za-z0-9%+/]{40,}"
+    severity: high
+    entropy_min: 3.5
+    charset: base64
+    validator: null
+    context_keywords: [azure, sig=, se=, sv=, BlobEndpoint]
+    public_by_design: false
+
+  - id: azure_002
+    label: Azure Storage Connection String
+    regex: "DefaultEndpointsProtocol=https;AccountName=[^;]+;AccountKey=[A-Za-z0-9+/=]{80,};EndpointSuffix"
+    severity: critical
+    entropy_min: 0.0
+    charset: printable
+    validator: null
+    public_by_design: false
+
+  - id: azure_003
+    label: Azure Client Secret
+    regex: "(?i)(?:client[_\\-]?secret|AZURE_CLIENT_SECRET)[^\\n]{0,20}['\"]([A-Za-z0-9~._\\-]{30,})['\"]"
+    severity: critical
+    entropy_min: 3.5
+    charset: printable
+    validator: null
+    context_keywords: [azure, client_id, tenant_id]
+    public_by_design: false
