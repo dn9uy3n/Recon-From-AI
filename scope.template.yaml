@@ -1,0 +1,38 @@
+# scope.template.yaml — copy sang scope.yaml rồi điền key
+# scope.yaml đã có trong .gitignore — KHÔNG commit file này
+
+# ── Targets ──────────────────────────────────────────────────────────────────
+targets:
+  domains:
+    - example.com
+    - api.example.com
+  orgs:
+    - "Example Corp"
+  keywords:
+    - "example"          # thêm codename, product name...
+  handles: []
+
+# ── API Keys ─────────────────────────────────────────────────────────────────
+channels:
+  api_keys:
+    github:   ""         # ghp_xxxx  (Settings → Developer settings → PAT classic, scope: public_repo)
+    urlscan:  ""         # urlscan.io → Account → API Key
+    shodan:   ""         # shodan.io → Account → API Key  (trả phí)
+
+  engines:
+    google_cse:
+      api_key: ""        # console.cloud.google.com → Credentials → API Key
+      cx:      ""        # programmablesearchengine.google.com → Search engine ID
+    brave:
+      api_key: ""        # api.search.brave.com → Dashboard → API Keys
+    serpapi:
+      api_key: ""        # serpapi.com → Dashboard → API Key
+
+# ── Limits ───────────────────────────────────────────────────────────────────
+limits:
+  delay: 1.0             # giây giữa các request (tăng nếu bị rate limit)
+  max_pages: 500
+
+# ── Authorization ─────────────────────────────────────────────────────────────
+authorized_by: ""        # Tên/email người authorize (thay cho --authorized flag)
+authorized_scope: ""     # Mô tả scope: "bug bounty program X", "internal pentest"

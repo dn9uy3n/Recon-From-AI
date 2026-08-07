@@ -11,6 +11,7 @@ from .mutation import generate_queries, generate_seed_terms, extract_pivot_seeds
 from .channels.c1_search.google_cse import GoogleCSEAdapter
 from .channels.c1_search.brave import BraveAdapter
 from .channels.c1_search.ddg import DDGAdapter
+from .channels.c1_search.serpapi import SerpApiAdapter
 from .channels.c2_archive.wayback_cdx import WaybackCDXChannel, PLATFORM_PATTERNS as WAYBACK_PATTERNS
 from .channels.c2_archive.commoncrawl import CommonCrawlChannel, PLATFORM_PATTERNS as CC_PATTERNS, RECENT_INDEXES
 from .channels.c3_urlintel.urlscan import UrlScanChannel, URLSCAN_PLATFORM_QUERIES
@@ -69,6 +70,8 @@ async def run_discovery(
                     adapters.append(GoogleCSEAdapter(config["engines"]["google_cse"], rate))
                 if config.get("engines", {}).get("brave"):
                     adapters.append(BraveAdapter(config["engines"]["brave"], rate))
+                if config.get("engines", {}).get("serpapi"):
+                    adapters.append(SerpApiAdapter(config["engines"]["serpapi"], rate))
                 adapters.append(DDGAdapter({}, rate))
 
                 log.info("[C1/search] %d queries to send", min(len(queries), 50))

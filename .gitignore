@@ -8,7 +8,8 @@ own_assets.yaml
 ai_leak_recon/config/own_assets.yaml
 # Scope files may contain real target domains and API key env references
 scope.yaml
-scope*.yaml
+scope.local.yaml
+scope.local*.yaml
 # Secrets / credentials
 .env
 .env.*

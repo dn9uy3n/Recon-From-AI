@@ -218,10 +218,191 @@ Options:
 
 ## Configuration
 
+### Quickstart: copy the scope template
+
+```bash
+cp scope.template.yaml scope.yaml
+# Edit scope.yaml — fill in targets and API keys
+```
+
+`scope.yaml` is git-ignored. Never commit it.
+
+---
+
+### scope.yaml structure
+
+```yaml
+# ── Targets ───────────────────────────────────────────────────────────
+targets:
+  domains:
+    - example.com
+    - api.example.com
+  orgs:
+    - "Example Corp"
+  keywords:
+    - "example"           # product codenames, internal project names
+  handles: []             # Twitter/X handles
+
+# ── API Keys ──────────────────────────────────────────────────────────
+channels:
+  api_keys:
+    github:   "ghp_xxxx"  # C4 GitHub code search
+    urlscan:  "xxxx"      # C3 URL intel
+    shodan:   "xxxx"      # C7 self-hosted AI infra scan
+
+  engines:
+    google_cse:
+      api_key: "AIzaSy..."  # C1 Google search
+      cx:      "xxxxxx"     # Search engine ID
+    brave:
+      api_key: "BSA..."     # C1 Brave search
+    serpapi:
+      api_key: "xxxx"       # C1 SerpAPI (Google backend)
+
+# ── Limits ────────────────────────────────────────────────────────────
+limits:
+  delay: 1.0              # seconds between requests (raise if rate-limited)
+  max_pages: 500
+
+# ── Authorization ─────────────────────────────────────────────────────
+authorized_by: "Security Team <security@example.com>"
+authorized_scope: "Bug bounty program — example.com"
+```
+
+---
+
+### API Keys — where to get them
+
+#### C1 Google CSE (best coverage for AI share links)
+
+1. Go to [console.cloud.google.com](https://console.cloud.google.com) → **APIs & Services** → **Credentials** → **Create Credentials** → **API Key**
+2. Enable **Custom Search API** in the API Library
+3. Go to [programmablesearchengine.google.com](https://programmablesearchengine.google.com) → **Add** → create a new engine
+4. In engine settings, either enable **"Search the entire web"** OR add specific domains:
+   ```
+   chatgpt.com
+   claude.ai
+   gemini.google.com
+   chat.deepseek.com
+   poe.com
+   perplexity.ai
+   github.com
+   gist.github.com
+   huggingface.co
+   colab.research.google.com
+   ```
+5. Copy the **Search engine ID** (cx) from the engine overview page
+6. Set in scope.yaml:
+   ```yaml
+   engines:
+     google_cse:
+       api_key: "AIzaSy..."
+       cx: "xxxxxxxxxx"
+   ```
+   Or via env:
+   ```bash
+   export GOOGLE_CSE_API_KEY="AIzaSy..."
+   export GOOGLE_CSE_CX="xxxxxxxxxx"
+   ```
+
+> **Note:** Free tier = 100 queries/day. [Pricing](https://developers.google.com/custom-search/v1/overview#pricing) — $5 per 1000 queries beyond that.
+
+---
+
+#### C1 Brave Search API
+
+1. Go to [api.search.brave.com](https://api.search.brave.com) → sign up → **Dashboard** → **API Keys** → **Create Key**
+2. Choose plan: **Free** (2000 queries/month) or **Base** ($3/1000 queries)
+3. Set in scope.yaml:
+   ```yaml
+   engines:
+     brave:
+       api_key: "BSA..."
+   ```
+   Or: `export BRAVE_SEARCH_KEY="BSA..."`
+
+---
+
+#### C1 SerpAPI (Google backend, high-volume)
+
+1. Go to [serpapi.com](https://serpapi.com) → sign up → **Dashboard** → copy **API Key**
+2. Free tier: 100 searches/month. Paid from $50/month.
+3. Set in scope.yaml:
+   ```yaml
+   engines:
+     serpapi:
+       api_key: "xxxx"
+   ```
+   Or: `export SERPAPI_KEY="xxxx"`
+
+> SerpAPI uses Google as backend — highest-quality results. Good fallback when Google CSE quota runs out.
+
+---
+
+#### C4 GitHub Token (strongly recommended)
+
+Without a token, GitHub API is limited to 60 requests/hour. With token: 5000/hour.
+
+1. Go to [github.com/settings/tokens](https://github.com/settings/tokens) → **Generate new token (classic)**
+2. Select scope: **`public_repo`** only (read-only, sufficient)
+3. Set in scope.yaml:
+   ```yaml
+   channels:
+     api_keys:
+       github: "ghp_xxxx"
+   ```
+   Or: `export GITHUB_TOKEN="ghp_xxxx"`
+
+---
+
+#### C3 urlscan.io
+
+1. Go to [urlscan.io](https://urlscan.io) → sign up → **Account** → **API Key**
+2. Free tier: 100 searches/hour
+3. Set in scope.yaml:
+   ```yaml
+   channels:
+     api_keys:
+       urlscan: "xxxx"
+   ```
+   Or: `export URLSCAN_API_KEY="xxxx"`
+
+---
+
+#### C7 Shodan (self-hosted AI infra discovery)
+
+1. Go to [shodan.io](https://shodan.io) → sign up → **Account** → **API Key**
+2. Requires paid plan for full query access (free tier very limited)
+3. Set in scope.yaml:
+   ```yaml
+   channels:
+     api_keys:
+       shodan: "xxxx"
+   ```
+   Or: `export SHODAN_API_KEY="xxxx"`
+
+---
+
+### Environment Variables (alternative to scope.yaml)
+
+| Variable | Channel | Notes |
+|---|---|---|
+| `GOOGLE_CSE_API_KEY` + `GOOGLE_CSE_CX` | C1 Google | Both required together |
+| `BRAVE_SEARCH_KEY` | C1 Brave | |
+| `SERPAPI_KEY` | C1 SerpAPI | |
+| `GITHUB_TOKEN` | C4 GitHub | Strongly recommended |
+| `URLSCAN_API_KEY` | C3 urlscan | |
+| `SHODAN_API_KEY` | C7 Shodan | |
+
+**Minimum viable setup** (no keys): DDG (no key) + Wayback CDX (no key) run automatically. Expect ~20–40% coverage vs full config.
+
+**Recommended minimum**: `GITHUB_TOKEN` + one search engine key (SerpAPI or Google CSE).
+
+---
+
 ### Ownership Attribution
 
-Copy `ai_leak_recon/config/own_assets_template.yaml` to `own_assets.yaml` (git-ignored).
-Populate with your organization's cloud account IDs, GitHub orgs, key prefixes.
+Copy `ai_leak_recon/config/own_assets_template.yaml` to `own_assets.yaml` (git-ignored). Populate with your organization's identifiers.
 
 Findings from your own assets get:
 - `ownership: own`
@@ -237,19 +418,6 @@ github_orgs: [examplecorp]
 own_key_prefixes:
   - "AKIA123456"   # first 12 chars of your AWS AKIA keys
 ```
-
-### Environment Variables
-
-| Variable | Channel | Required |
-|---|---|---|
-| `GOOGLE_CSE_API_KEY` + `GOOGLE_CSE_CX` | C1 Google | Optional |
-| `BRAVE_SEARCH_KEY` | C1 Brave | Optional |
-| `GITHUB_TOKEN` | C4 GitHub | Recommended |
-| `URLSCAN_API_KEY` | C3 urlscan | Optional |
-| `SHODAN_API_KEY` | C7 Shodan | Optional |
-| `SERPAPI_KEY` | C1 SerpAPI | Optional |
-
-At minimum, discovery runs with DDG (no key) and Wayback CDX (no key).
 
 ---
 
@@ -281,19 +449,19 @@ These feed back as additional seed terms for the next query generation.
 
 ## Secret Detection Rules
 
-94 rules across 13 categories with structural validators:
+107 rules across 13 categories with structural validators:
 
 | Category | Count | Examples | Validators |
 |---|---|---|---|
-| LLM Providers | 15 | OpenAI `sk-proj-`, Anthropic `sk-ant-api03-`, Google `AIza`, Groq `gsk_`, xAI `xai-` | entropy |
+| LLM Providers | 21 | OpenAI `sk-proj-`, Anthropic `sk-ant-api03-`, Google `AIza`, Groq `gsk_`, xAI `xai-`, ElevenLabs `sk_`, Fireworks `fw_`, NVIDIA `nvapi-`, Cerebras `csk-`, Voyage `pa-` | entropy |
 | Cloud AWS | 4 | AKIA/ASIA access key, secret key, session token, S3 presigned URL | AWS account ID from base32; presigned expiry check |
 | Cloud GCP | — | Service account JSON, GCP API key | — |
 | Cloud Azure | — | Client secret, connection string | — |
 | BaaS | 5 | Supabase `service_role` JWT (CRITICAL, bypasses RLS), Firebase admin SDK | JWT decode + `role` claim check |
 | DevOps / CI | 9 | GitHub PAT `ghp_/ghs_`, GitLab `glpat-`, npm `npm_`, PyPI `pypi-AgEI` | GitHub CRC32 checksum |
 | Crypto Keys | 8 | RSA/EC/OpenSSH private key, BIP39 seed phrase, ETH private key, TOTP `otpauth://` | PEM parse via `cryptography` |
-| AI Tooling | 6 | MCP server config, Cursor `.cursor/mcp.json`, LangSmith `ls__`, Langfuse `sk-lf-`, W&B | — |
-| SaaS | 16 | Slack `xoxb-`, Stripe `sk_live_` (CRITICAL), Discord, Telegram, SendGrid | Stripe live/test detection; Slack format |
+| AI Tooling | 11 | MCP server config, Cursor `.cursor/mcp.json`, LangSmith `ls__`, Langfuse `sk-lf-`, W&B, Helicone `sk-helicone-`, LlamaIndex `llx-`, Dify `app-`, Windsurf, Continue.dev | — |
+| SaaS | 18 | Slack `xoxb-`, Stripe `sk_live_` (CRITICAL), Discord, Telegram, SendGrid, Pinecone, Arize/Phoenix `ari-` | Stripe live/test detection; Slack format |
 | Databases | — | Postgres/MySQL/MongoDB connection strings with embedded passwords | — |
 | Infra / K8s | — | Kubernetes service account tokens, kubeconfig | — |
 | PII (Global) | — | Credit card (Luhn), IBAN, SSN | Luhn checksum |
