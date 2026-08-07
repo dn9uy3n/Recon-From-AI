@@ -31,7 +31,7 @@ channels:
 # ── Limits ───────────────────────────────────────────────────────────────────
 limits:
   delay: 1.0             # giây giữa các request (tăng nếu bị rate limit)
-  max_pages: 500
+  max_pages: 0           # 0 = scan tất cả hits; đặt số để giới hạn (vd: 1000)
 
 # ── Authorization ─────────────────────────────────────────────────────────────
 authorized_by: ""        # Tên/email người authorize (thay cho --authorized flag)

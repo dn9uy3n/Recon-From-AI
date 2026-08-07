@@ -26,10 +26,9 @@ class SerpApiAdapter(SearchAdapter):
             "hl": "en",
         }
 
-        # Date range filter when time_slice provided
-        if query.date_range:
-            after, before = query.date_range
-            params["tbs"] = f"cdr:1,cd_min:{after},cd_max:{before}"
+        # time_slice mirrors Google CSE dateRestrict format (e.g. "m6", "y1")
+        if query.time_slice:
+            params["tbs"] = f"qdr:{query.time_slice}"
 
         fetched = 0
         while fetched < self.max_results:

@@ -91,6 +91,20 @@ Scope (targets: domains, orgs, keywords)
 
 ---
 
+## Live Results
+
+Real scan against **onemount.com / One Mount Group** — 832 URLs discovered across 3 generations, 500 fetched (now unlimited by default), **20 findings** including Cloudflare API Token, Cohere API Key, MCP config files with embedded secrets, and Vietnam Social Insurance codes leaked via public GitHub repos.
+
+**Discovery phase** — 3 generations, Common Crawl returned 802 new URLs in generation 2:
+
+![Discovery output](PoC-Discovery.PNG)
+
+**Scan phase** — 500 docs scanned, 20 findings, reports written in MD / JSON / HTML:
+
+![Scan output](PoC-Scan.PNG)
+
+---
+
 ## Installation
 
 ```bash
@@ -177,7 +191,7 @@ Options:
   --format TEXT        md,html,json,jsonl,sarif  [default: md,html,json]
   --channels TEXT      Enabled channels  [default: search,archive,urlintel,code,fileshare]
   -g, --generations    Pivot iterations  [default: 3]
-  --max-pages INT      URL fetch cap  [default: 500]
+  --max-pages INT      URL fetch cap (0 = all)  [default: 0]
   --delay FLOAT        Per-host request delay (s)  [default: 1.0]
 ```
 
@@ -207,7 +221,7 @@ Options:
   --authorized         Required to make fetch requests
   -o, --out PATH       Report output dir  [default: report_output]
   --format TEXT        md,html,json,jsonl,sarif  [default: md,html,json]
-  --max-pages INT      [default: 500]
+  --max-pages INT      URL fetch cap (0 = all)  [default: 0]
   --delay FLOAT        [default: 1.0]
   --concurrency INT    [default: 8]
   --archive-fallback   Wayback snapshot for 404/410  [default: on]

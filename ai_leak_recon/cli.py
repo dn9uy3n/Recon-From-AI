@@ -183,7 +183,7 @@ def scan_cmd(
     authorized: bool = typer.Option(False, "--authorized", help="Confirm authorized scope (required to fetch)"),
     out: Path = typer.Option(Path("report_output"), "--out", "-o"),
     fmt: str = typer.Option("md,html,json", "--format"),
-    max_pages: int = typer.Option(500, "--max-pages"),
+    max_pages: int = typer.Option(0, "--max-pages", help="Max URLs to fetch (0 = all)"),
     max_bytes: int = typer.Option(2 * 1024 * 1024, "--max-bytes"),
     delay: float = typer.Option(1.0, "--delay"),
     concurrency: int = typer.Option(8, "--concurrency"),
@@ -209,7 +209,7 @@ def scan_cmd(
                     hits.append(Hit(**json.loads(line)))
                 except Exception:
                     pass
-    hits = hits[:max_pages]
+    hits = hits[:max_pages] if max_pages > 0 else hits
     console.print(f"[bold]Scan[/bold] — {len(hits)} URLs")
 
     if not authorized:
@@ -243,7 +243,7 @@ def run_cmd(
     fmt: str = typer.Option("md,html,json", "--format"),
     channels: str = typer.Option("search,archive,urlintel,code,fileshare", "--channels"),
     generations: int = typer.Option(3, "--generations"),
-    max_pages: int = typer.Option(500, "--max-pages"),
+    max_pages: int = typer.Option(0, "--max-pages", help="Max URLs to fetch (0 = all)"),
     delay: float = typer.Option(1.0, "--delay"),
     verbose: bool = typer.Option(False, "--verbose", "-v", help="Show queries, URLs and scan progress"),
 ):
@@ -274,6 +274,9 @@ def run_cmd(
     enabled = [c.strip() for c in channels.split(",")]
     config = scope_data.get("channels", {})
     config["delay"] = scope_data.get("limits", {}).get("delay", delay)
+    # max_pages: CLI flag takes precedence; 0 = unlimited; fall back to scope.yaml limits
+    scope_max = scope_data.get("limits", {}).get("max_pages", 0)
+    effective_max = max_pages if max_pages > 0 else scope_max  # 0 = unlimited
 
     console.print(f"[bold]ai-leak-recon[/bold]  run_id={run_id}")
     console.print(
@@ -308,8 +311,9 @@ def run_cmd(
         return
 
     # ── Step 2: scan ──
+    scan_hits = hits[:effective_max] if effective_max > 0 else hits
     asyncio.run(_run_scan(
-        hits=hits[:max_pages],
+        hits=scan_hits,
         out_dir=out,
         formats=[f.strip() for f in fmt.split(",")],
         max_bytes=2 * 1024 * 1024,
