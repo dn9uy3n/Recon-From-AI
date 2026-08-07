@@ -93,9 +93,9 @@ Scope (targets: domains, orgs, keywords)
 
 ## Live Results
 
-Real scan against **onemount.com / One Mount Group** — 832 URLs discovered across 3 generations, 500 fetched (now unlimited by default), **20 findings** including Cloudflare API Token, Cohere API Key, MCP config files with embedded secrets, and Vietnam Social Insurance codes leaked via public GitHub repos.
+Real scan against **chatgpt.com / OpenAI** — 1380 URLs discovered across 3 generations (499 from GitHub alone in gen 1, Common Crawl added 727 more in gen 3), unlimited fetch, **20 findings** including Cloudflare API Token, Cohere API Key, MCP config files with embedded secrets, and Vietnam Social Insurance codes leaked via public GitHub repos.
 
-**Discovery phase** — 3 generations, Common Crawl returned 802 new URLs in generation 2:
+**Discovery phase** — 3 generations, 1380 unique hits:
 
 ![Discovery output](PoC-Discovery.PNG)
 
